@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>mobile check · 나의 직업은?</title>
+<style>
+  body{margin:0;background:#1b1f27;color:#dfe6f2;font-family:system-ui,sans-serif;padding:14px}
+  .row{display:flex;gap:18px;align-items:flex-start}
+  .col p{margin:0 0 6px;font-size:13px;font-weight:700;color:#9fb3d0}
+  iframe{border:1px solid #3b4657;background:#0b1021;display:block}
+  .w390{width:390px;height:844px}
+  .w360{width:360px;height:800px}
+  .w414{width:414px;height:896px}
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="col"><p>360px · 첫 화면</p><iframe class="w360" src="/preview.html"></iframe></div>
+  <div class="col"><p>390px · 첫 화면</p><iframe class="w390" src="/preview.html"></iframe></div>
+  <div class="col"><p>360px · 결과 화면</p><iframe class="w360" src="/preview.html?job=0"></iframe></div>
+  <div class="col"><p>414px · 풍자 결과</p><iframe class="w414" src="/preview.html?job=26"></iframe></div>
+</div>
+</body>
+</html>

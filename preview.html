@@ -115,6 +115,9 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.3px;margin:24px 0 10px;color:
 .adsense-area{margin:24px 0;min-height:90px;text-align:center}
 .adsense-area .adsense-note{font-size:10.5px;color:#8ba0c1;margin:0 0 8px}
 .adsense-area:empty{display:none}
+/* 광고가 채워지지 않았을 때 빈 공간을 남기지 않는다(채워진 광고는 그대로 노출) */
+ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+.adsense-area:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none!important}
 
 .share-box{margin:22px 0 4px;padding:18px;border:1px solid #3f6a86;border-radius:18px;background:linear-gradient(135deg,#1d3a56,#173a44);text-align:center}
 .share-box h3{margin:6px 0 6px}
@@ -190,6 +193,7 @@ window.CAREER_ADS = { publisher: "ca-pub-6250048545024645", startSlot: "62457531
     <div class="pill">28가지 직업 · 무료</div>
   </header>
 
+  <div id="intro">
   <h1>내 인생의 직업,<br><span class="accent">게임처럼 찾아보자!</span></h1>
 
   <p class="lede">
@@ -202,6 +206,7 @@ window.CAREER_ADS = { publisher: "ca-pub-6250048545024645", startSlot: "62457531
     <li class="ai">🤖 결과에 AI 대체율</li>
     <li>로그인 없이 무료</li>
   </ul>
+  </div>
 
   <div class="adsense-area" data-ad-placement="start" aria-label="광고"></div>
 
@@ -274,7 +279,7 @@ window.CAREER_ADS = { publisher: "ca-pub-6250048545024645", startSlot: "62457531
           <span class="ico">🔮</span>
           <span class="txt">
             <strong>나의 전생은?</strong>
-            <small>10번의 선택으로 만나는 나의 전생 스토리 · 20가지 카드</small>
+            <small>10번의 선택 · 20가지 전생 카드</small>
           </span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
@@ -282,7 +287,7 @@ window.CAREER_ADS = { publisher: "ca-pub-6250048545024645", startSlot: "62457531
           <span class="ico">💘</span>
           <span class="txt">
             <strong>나의 이상형은?</strong>
-            <small>20살로 돌아간 7년의 육성·연애 시뮬레이션</small>
+            <small>20살로 돌아간 7년 육성·연애</small>
           </span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
@@ -398,6 +403,7 @@ function track(eventType, extra) {
 }
 
 function render() {
+  $('intro').classList.remove('hidden');
   $('quiz').classList.remove('hidden');
   $('result').classList.add('hidden');
   $('bar').style.width = (idx / questions.length * 100) + '%';
@@ -449,6 +455,7 @@ function showJob(i, withOthers) {
   const j = jobs[i];
   resultKey = j.name;
 
+  $('intro').classList.add('hidden');
   $('quiz').classList.add('hidden');
   $('result').classList.remove('hidden');
 
