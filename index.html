@@ -1138,6 +1138,7 @@ function showResult(){
    결과 문구를 클립보드에 복사한다.
    배포 시: SHARE_URL에 실제 페이지 주소를 채우면 공유·복사에 함께 들어간다. */
 var SHARE_URL = "https://career.decisionmaker.kr/";
+var JOB_SLUGS = ["teacher","firefighter","developer","data-analyst","creator","social-worker","scientist","founder","chef","architect","athlete","ecologist"];
 $("btn-share").addEventListener("click", function(){
   if (!lastResult) return;
   var job = lastResult.job;
@@ -1167,7 +1168,7 @@ $("btn-share").addEventListener("click", function(){
   }
   if (navigator.share){
     var shareData = { title: "나의 직업은?", text: text };
-    if (SHARE_URL) shareData.url = SHARE_URL;
+    shareData.url = shareUrl;
     navigator.share(shareData).then(function(){
       msg.textContent = "공유했어요.";
     }, function(err){
