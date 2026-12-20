@@ -331,6 +331,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 footer{margin-top:28px;text-align:center;font-size:13px;color:var(--muted);line-height:1.9}
 footer a{color:var(--muted)}
 .foot-nav a{margin:0 8px}
+.job-illus{display:block;width:min(430px,100%);height:auto;aspect-ratio:1/1;object-fit:cover;margin:2px auto 16px;border-radius:22px;border:2px solid var(--line);box-shadow:0 10px 24px rgba(84,66,32,.16)}
 </style>
 </head>
 <body>
@@ -382,7 +383,7 @@ footer a{color:var(--muted)}
       <span class="deco" style="top:22px;right:24px">●</span>
       <span class="deco" style="top:120px;left:18px">▲</span>
       <span class="deco" style="top:128px;right:20px">✦</span>
-      <div class="job-emoji" id="job-emoji" aria-hidden="true"></div>
+      <img class="job-illus" id="job-illus" alt="" width="800" height="800">
       <div class="job-kicker">당신과 닮은 직업은</div>
       <h2 class="job-name display" id="job-name" tabindex="-1"></h2>
       <div class="ai-hero" aria-label="AI 대체율">
@@ -1023,8 +1024,8 @@ function showResult(){
   var hero = $("result-hero");
   hero.style.background = job.bg;
   hero.style.color = job.ink;
-  $("job-emoji").textContent = job.emoji;
-  $("job-emoji").style.boxShadow = "0 8px 20px rgba(84,66,32,.14), 0 0 0 5px " + job.accent + "33";
+  var illus = $("job-illus"); illus.src = "illus/" + JOB_SLUGS[top.idx] + ".jpg"; illus.alt = job.name + " 일러스트";
+  
   $("job-name").textContent = job.name;
   $("job-desc").textContent = job.desc;
   $("match-chip").textContent = "내 선택과 일치도 " + Math.round(top.score/18*100) + "% · 핵심 성향 " + top.coreHits + "/3 일치";
