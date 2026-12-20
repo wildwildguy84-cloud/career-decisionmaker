@@ -13,7 +13,7 @@
 <meta property="og:title" content="나의 직업은?" />
 <meta property="og:description" content="12문항으로 내 성향과 닮은 직업과 AI 대체율을 확인해요." />
 <meta property="og:url" content="https://career.decisionmaker.kr/" />
-<meta property="og:image" content="https://career.decisionmaker.kr/og/main.jpg" />
+<meta property="og:image" content="https://career.decisionmaker.kr/main.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#F5EEDD" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
@@ -1024,7 +1024,7 @@ function showResult(){
   var hero = $("result-hero");
   hero.style.background = job.bg;
   hero.style.color = job.ink;
-  var illus = $("job-illus"); illus.src = "illus/" + JOB_SLUGS[top.idx] + ".jpg"; illus.alt = job.name + " 일러스트";
+  var illus = $("job-illus"); illus.src = JOB_SLUGS[top.idx] + ".jpg"; illus.alt = job.name + " 일러스트";
   
   $("job-name").textContent = job.name;
   $("job-desc").textContent = job.desc;
