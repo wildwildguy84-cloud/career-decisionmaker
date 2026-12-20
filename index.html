@@ -473,17 +473,6 @@ footer a{color:var(--muted)}
   </footer>
 </main>
 
-<!-- ================= CONFIRM MODAL ================= -->
-<div class="modal-back hidden" id="modal-back">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <h2 class="display" id="modal-title">처음부터 다시 할까요?</h2>
-    <p>지금까지 고른 답변이 모두 지워져요.</p>
-    <div class="modal-btns">
-      <button class="btn secondary" id="modal-cancel" type="button"><span class="bicon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.2v9.6L13 8z" fill="currentColor" stroke="none"/></svg></span>계속하기</button>
-      <button class="btn" id="modal-confirm" type="button"><span class="bicon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 8a5.2 5.2 0 1 1-1.5-3.6"/><path d="M13.4 1.8v3h-3"/></svg></span>네, 처음부터</button>
-    </div>
-  </div>
-</div>
 
 <script>
 "use strict";
@@ -1203,23 +1192,14 @@ $("btn-prev").addEventListener("click", function(){
   if (current > 0){ current -= 1; renderQuestion(false); }
 });
 
-var modalBack = $("modal-back");
-function openModal(){ modalBack.classList.remove("hidden"); $("modal-cancel").focus(); }
-function closeModal(){ modalBack.classList.add("hidden"); }
-$("btn-restart-quiz").addEventListener("click", openModal);
-$("btn-again").addEventListener("click", openModal);
-$("modal-cancel").addEventListener("click", closeModal);
-modalBack.addEventListener("click", function(e){ if (e.target === modalBack) closeModal(); });
-document.addEventListener("keydown", function(e){
-  if (e.key === "Escape" && !modalBack.classList.contains("hidden")) closeModal();
-});
-$("modal-confirm").addEventListener("click", function(){
+function restart(){
   answers = new Array(QUESTIONS.length).fill(null);
   current = 0;
   lastResult = null;
-  closeModal();
   show("start");
-});
+}
+$("btn-restart-quiz").addEventListener("click", restart);
+$("btn-again").addEventListener("click", restart);
 </script>
 
 <script>
