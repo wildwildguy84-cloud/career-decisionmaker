@@ -1143,10 +1143,10 @@ var JOB_SLUGS = ["teacher","firefighter","developer","data-analyst","creator","s
 $("btn-share").addEventListener("click", function(){
   if (!lastResult) return;
   var job = lastResult.job;
-  var text = "나의 직업은? 결과: " + job.emoji + " " + job.name +
-             " (" + job.tags.join(" ") + ") — AI 대체율 " + aiRate(job) +
-             "%, 내 선택과 일치도 " + Math.round(lastResult.score/18*100) + "%";
-  var copyText = SHARE_URL ? text + "\n" + SHARE_URL : text;
+  var shareUrl = SHARE_URL + "r/" + JOB_SLUGS[lastResult.idx] + "/";
+  var text = "나와 가장 잘 어울리는 직업은? " + job.emoji + " " + job.name + "! AI 대체율 " + aiRate(job) +
+             "% · 일치도 " + Math.round(lastResult.score/18*100) + "% 너도 해봐";
+  var copyText = text + String.fromCharCode(10) + shareUrl;
   var msg = $("share-msg");
   function copied(){ msg.textContent = "결과 문구를 복사했어요. 원하는 곳에 붙여넣어 공유해 보세요."; }
   function fail(){ msg.textContent = "공유에 실패했어요. 결과 화면을 캡처해서 공유해 보세요."; }
