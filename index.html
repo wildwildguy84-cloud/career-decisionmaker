@@ -315,7 +315,12 @@
 ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 .adsense-area:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none!important}
 .guide{margin-top:36px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:24px 22px;text-align:left}
-.guide h2{font-size:21px;margin:4px 0 12px}
+.guide summary{cursor:pointer;list-style:none;display:block;position:relative;padding-right:28px}
+.guide summary::-webkit-details-marker{display:none}
+.guide-title{display:block;font-size:21px;margin:4px 0 0;color:var(--ink)}
+.guide-arrow{position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--gold-deep);transition:transform .25s}
+.guide[open ] .guide-arrow{transform:translateY(-50%) rotate(180deg)}
+.guide-body{margin-top:14px}
 .guide h3{font-size:16px;margin:20px 0 8px}
 .guide p{font-size:14.5px;line-height:1.75;color:var(--ink);margin:0 0 12px}
 .guide-k{font-size:11px;letter-spacing:.14em;color:var(--gold-deep);font-weight:700;margin:0}
@@ -437,9 +442,13 @@ footer a{color:var(--muted)}
   </section>
 
 
-  <section class="guide" aria-labelledby="guideH">
-    <p class="guide-k">ABOUT THIS TEST</p>
-    <h2 id="guideH" class="display">12번의 선택은 무엇을 재나요?</h2>
+  <details class="guide" id="guide">
+    <summary>
+      <span class="guide-k">ABOUT THIS TEST</span>
+      <span class="guide-title display">12번의 선택은 무엇을 재나요?</span>
+      <span class="guide-arrow" aria-hidden="true">▾</span>
+    </summary>
+    <div class="guide-body">
     <p>「나의 직업은?」은 12개의 양자택일로 성향을 읽는 무료 테스트입니다. 정해진 일정과 자유로운 일정, 이론과 현장, 계획과 즉흥, 사교와 사색, 실내와 야외, 몸을 쓰는 일과 앉아 집중하는 일처럼 서로 반대되는 두 선택지를 하나씩 묻습니다. 정답은 없고, 오늘의 나와 가까운 쪽을 고르면 됩니다.</p>
     <p>12문항은 서로 다른 12개 성향 축을 하나씩만 측정해서, 같은 성향에 점수가 중복으로 쌓이지 않습니다. 선택을 12개 직업의 성향 점수표와 비교해 가장 잘 맞는 직업 하나를 골라 보여 줍니다. 결과가 마음에 걸리면 이전으로 돌아가 다른 쪽을 골라 두 결과를 비교해 보세요.</p>
     <h3>AI 대체율은 어떻게 읽나요</h3>
@@ -451,7 +460,8 @@ footer a{color:var(--muted)}
       <a href="https://pastlife.decisionmaker.kr/" target="_blank" rel="noopener"><strong>나의 전생은?</strong><small>10번의 선택 · 20가지 전생 카드</small></a>
       <a href="https://idealtype.decisionmaker.kr/" target="_blank" rel="noopener"><strong>나의 이상형은?</strong><small>20살로 돌아간 7년 육성·연애</small></a>
     </div>
-  </section>
+    </div>
+  </details>
   <footer>
     <nav class="foot-nav" aria-label="사이트 정보">
       <a href="https://decisionmaker.kr/terms.html">이용약관</a>
@@ -924,6 +934,7 @@ function show(screen){
   ["start","quiz","result"].forEach(function(s){
     $("screen-"+s).classList.toggle("hidden", s !== screen);
   });
+  var guide = $("guide"); if (guide) guide.classList.toggle("hidden", screen === "quiz");
   window.scrollTo({top:0});
 }
 
